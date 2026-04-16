@@ -1,0 +1,95 @@
+/* Scoped reset — only applies inside the filter component.
+   A global `* { margin:0; padding:0 }` was wiping out WooCommerce
+   product card layout on every page that loaded this stylesheet. */
+.filter-container,
+.filter-container * { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --ctf-primary: #8a9a00; --ctf-primary-dark: #6b7a00; --ctf-primary-light: #f4f7e6;
+    --ctf-bg: #f9f9f9; --ctf-surface: #ffffff; --ctf-border: #e2e8f0; --ctf-border-hover: #cbd5e1;
+    --ctf-text-main: #1e293b; --ctf-text-muted: #64748b;
+    --ctf-shadow-sm: 0 2px 4px rgba(0,0,0,0.02); --ctf-shadow-md: 0 8px 16px rgba(0,0,0,0.06); --ctf-shadow-lg: 0 12px 24px rgba(0,0,0,0.08);
+    --ctf-radius-sm: 8px; --ctf-radius-md: 12px; --ctf-radius-lg: 16px;
+    --ctf-trans: all 0.2s ease-in-out;
+}
+
+.filter-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 20px; position: relative; z-index: 999; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ctf-text-main); }
+
+.ctf-filter-shell { background: var(--ctf-surface); border-radius: var(--ctf-radius-lg); border: 1px solid var(--ctf-border); box-shadow: var(--ctf-shadow-sm); overflow: visible; transition: var(--ctf-trans); }
+.ctf-filter-shell:hover { box-shadow: var(--ctf-shadow-md); }
+
+.mobile-filter-navbar { display: none; padding: 16px 20px; background: var(--ctf-surface); cursor: pointer; border-bottom: 1px solid transparent; transition: var(--ctf-trans); }
+.mobile-filter-navbar:hover { background: #f8fafc; }
+.mobile-filter-navbar-left { display: flex; align-items: center; gap: 12px; }
+.mobile-filter-navbar-icon { width: 40px; height: 40px; background: var(--ctf-primary-light); color: var(--ctf-primary); border-radius: var(--ctf-radius-sm); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.mobile-filter-navbar-text { display: flex; flex-direction: column; }
+.mobile-filter-navbar-title { font-size: 16px; font-weight: 600; color: var(--ctf-text-main); }
+.mobile-filter-navbar-label { font-size: 12px; font-weight: 500; color: var(--ctf-text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.mobile-filter-navbar-chevron { color: var(--ctf-text-muted); font-size: 14px; transition: transform 0.3s ease; }
+
+.ctf-filter-form { display: flex; align-items: center; padding: 20px; gap: 20px; }
+.mobile-form-header { display: none; }
+.sidebar-body { flex: 1; }
+.filter-groups-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.ctf-filter-group { position: relative; }
+.ctf-filter-toggle { width: 100%; background: #fff; border: 1px solid var(--ctf-border); border-radius: var(--ctf-radius-md); padding: 14px 16px; text-align: left; cursor: pointer; font-family: inherit; display: flex; align-items: center; justify-content: space-between; transition: var(--ctf-trans); box-shadow: 0 1px 2px rgba(0,0,0,0.01); }
+.ctf-filter-toggle:hover { border-color: var(--ctf-border-hover); box-shadow: 0 4px 6px rgba(0,0,0,0.03); }
+.ctf-filter-group.active .ctf-filter-toggle { border-color: var(--ctf-primary); box-shadow: 0 0 0 3px var(--ctf-primary-light); }
+.ctf-toggle-main { display: flex; flex-direction: column; gap: 2px; }
+.ctf-toggle-topline { font-size: 11px; font-weight: 600; color: var(--ctf-text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+.ctf-toggle-topline i { color: var(--ctf-primary); }
+.ctf-toggle-title-row { display: flex; align-items: center; gap: 8px; }
+.ctf-toggle-title { font-size: 15px; font-weight: 600; color: var(--ctf-text-main); }
+.toggle-icon { color: var(--ctf-text-muted); font-size: 12px; transition: transform 0.3s ease; }
+.ctf-filter-group.active .toggle-icon { transform: rotate(180deg); color: var(--ctf-primary); }
+
+.ctf-filter-dropdown { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 100%; min-width: 240px; background: #fff; border: 1px solid var(--ctf-border); border-radius: var(--ctf-radius-md); box-shadow: var(--ctf-shadow-lg); padding: 8px; z-index: 9999; max-height: 300px; overflow-y: auto; }
+.ctf-filter-group.active .ctf-filter-dropdown { display: block; animation: dropdownFade 0.2s ease; }
+@keyframes dropdownFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.ctf-filter-dropdown::-webkit-scrollbar { width: 5px; }
+.ctf-filter-dropdown::-webkit-scrollbar-track { background: transparent; }
+.ctf-filter-dropdown::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.ctf-filter-dropdown label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--ctf-radius-sm); font-size: 14px; color: var(--ctf-text-main); cursor: pointer; transition: var(--ctf-trans); }
+.ctf-filter-dropdown label:hover { background: var(--ctf-primary-light); color: var(--ctf-primary-dark); }
+.ctf-filter-dropdown input[type="checkbox"], .ctf-filter-dropdown input[type="radio"] { width: 16px; height: 16px; accent-color: var(--ctf-primary); cursor: pointer; }
+
+.ctf-filter-actions { display: flex; gap: 12px; }
+.ctf-apply-btn, .ctf-clear-btn { height: 56px; padding: 0 20px; border-radius: var(--ctf-radius-md); border: none; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--ctf-trans); }
+.ctf-apply-btn { background: var(--ctf-primary); color: #fff; }
+.ctf-apply-btn:hover { background: var(--ctf-primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(138, 154, 0, 0.2); }
+.ctf-clear-btn { background: #f1f5f9; color: var(--ctf-text-muted); border: 1px solid transparent; }
+.ctf-clear-btn:hover { background: #e2e8f0; color: var(--ctf-text-main); }
+
+.ctf-active-filters-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 20px 0; }
+.ctf-active-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.ctf-filter-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--ctf-surface); border: 1px solid var(--ctf-border); border-radius: 20px; font-size: 13px; font-weight: 500; color: var(--ctf-text-main); box-shadow: var(--ctf-shadow-sm); }
+.ctf-filter-chip button { border: none; background: none; color: var(--ctf-text-muted); cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; padding: 0; }
+.ctf-filter-chip button:hover { color: #ef4444; }
+.ctf-remove-all { border: none; background: none; color: var(--ctf-text-muted); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: underline; }
+.ctf-remove-all:hover { color: var(--ctf-text-main); }
+
+.filter-badge { background: var(--ctf-primary); color: white; font-size: 11px; padding: 2px 6px; border-radius: 10px; margin-left: 6px; }
+#mobileFilterBadge { background: var(--ctf-primary); color: white; font-size: 11px; padding: 2px 6px; border-radius: 10px; display: none; }
+#mobileFilterBadge.visible { display: inline-block; }
+
+/* Context-aware filter styling additions */
+.ctf-filter-dropdown label.unavailable { opacity: 0.5; cursor: not-allowed; }
+.ctf-filter-dropdown label.unavailable input { cursor: not-allowed; }
+.ctf-filter-dropdown label.unavailable:hover { background: transparent; color: var(--ctf-text-main); }
+
+@media (max-width: 1024px) {
+    .mobile-filter-navbar { display: flex; justify-content: space-between; }
+    .ctf-filter-form { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100dvh !important; background: var(--ctf-bg) !important; z-index: 99999 !important; flex-direction: column !important; align-items: stretch !important; padding: 20px !important; overflow-y: auto !important; transform: translateY(-100%); visibility: hidden; opacity: 0; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s, visibility 0.4s; }
+    .ctf-filter-bar.panel-open .ctf-filter-form { transform: translateY(0); visibility: visible; opacity: 1; }
+    .mobile-form-header { display: flex !important; flex-direction: column !important; gap: 12px !important; padding-bottom: 0 !important; border-bottom: none !important; margin-bottom: 0 !important; flex-shrink: 0; }
+    .mobile-form-title { font-size: 18px; font-weight: 700; color: var(--ctf-text-main); padding-bottom: 12px; border-bottom: 1px solid var(--ctf-border); }
+    .mobile-form-close { width: 36px; height: 36px; background: var(--ctf-surface); border: 1px solid var(--ctf-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--ctf-text-main); cursor: pointer; transition: var(--ctf-trans); align-self: flex-end; }
+    .mobile-form-close:hover { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .sidebar-body { flex: 1 1 auto; }
+    .filter-groups-row { display: flex !important; flex-direction: column !important; gap: 12px !important; }
+    .ctf-filter-dropdown { position: relative !important; top: 0 !important; box-shadow: none !important; border: none !important; border-top: 1px solid var(--ctf-border) !important; border-radius: 0 0 var(--ctf-radius-md) var(--ctf-radius-md) !important; margin-top: 0 !important; padding: 12px 8px !important; max-height: none !important; }
+    .ctf-filter-group.active .ctf-filter-toggle { border-radius: var(--ctf-radius-md) var(--ctf-radius-md) 0 0 !important; border-bottom: none !important; }
+    .ctf-filter-actions { flex-direction: column !important; margin-top: 24px !important; gap: 10px !important; padding-bottom: 30px !important; flex-shrink: 0; }
+    .ctf-apply-btn, .ctf-clear-btn { width: 100% !important; justify-content: center !important; }
+}
